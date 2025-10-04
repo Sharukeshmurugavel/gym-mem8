@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GymFit - Membership</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <h1 class="logo">GymFit</h1>
+      <ul>
+        <li><a href="#" onclick="showSection('home')">Home</a></li>
+        <li><a href="#" onclick="showSection('memberships')">Memberships</a></li>
+        <li><a href="#" onclick="showSection('plan')">Diet & Workout Plan</a></li>
+        <li><a href="#" id="loginBtn" onclick="openModal()">Login</a></li>
+        <li><a href="#" id="logoutBtn" style="display:none;" onclick="logout()">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Home -->
+  <section id="home" class="section active">
+    <div class="welcome-box">
+      <h2>Welcome to GymFit</h2>
+      <p>Your fitness journey starts here. Choose your plan, track workouts, and follow diet plans!</p>
+    </div>
+  </section>
+
+  <!-- Memberships -->
+  <section id="memberships" class="section">
+    <h2>Membership Packages</h2>
+    <div class="membership-list" id="membershipList"></div>
+  </section>
+
+  <!-- Payment -->
+  <section id="payment" class="section">
+    <h2>Payment</h2>
+    <form id="paymentForm">
+      <input type="text" id="cardName" placeholder="Cardholder Name" required>
+      <input type="text" id="cardNumber" placeholder="Card Number" required>
+      <input type="text" id="expiry" placeholder="MM/YY" required>
+      <input type="text" id="cvv" placeholder="CVV" required>
+      <button type="submit">Pay Now</button>
+    </form>
+  </section>
+
+  <!-- Diet & Workout Plan -->
+  <section id="plan" class="section">
+    <h2>Personalized Diet & Workout Plan</h2>
+    <form id="userDetailsForm">
+      <input type="number" id="age" placeholder="Age" required>
+      <input type="number" id="weight" placeholder="Weight (kg)" required>
+      <input type="number" id="height" placeholder="Height (cm)" required>
+      <select id="goal" required>
+        <option value="">-- Select Goal --</option>
+        <option value="weight_loss">Weight Loss</option>
+        <option value="muscle_gain">Muscle Gain</option>
+        <option value="endurance">Endurance</option>
+      </select>
+      <button type="submit">Get Plan</button>
+    </form>
+
+    <div id="suggestedPlan" style="display:none;">
+      <h3>Your Suggested Plan</h3>
+      <div id="dietPlan"></div>
+      <div id="workoutPlan"></div>
+    </div>
+  </section>
+
+  <!-- Login/Register Modal -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="modalTitle">Login</h2>
+      <input type="text" id="username" placeholder="Username">
+      <input type="password" id="password" placeholder="Password">
+      <button id="authBtn" onclick="login()">Login</button>
+      <p id="loginError" style="color:red; display:none;"></p>
+      <p id="toggleAuth">Don't have an account? <a href="#" onclick="switchToRegister()">Register here</a></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
